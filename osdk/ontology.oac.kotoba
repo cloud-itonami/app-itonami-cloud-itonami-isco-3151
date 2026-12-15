@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3151
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marineengineeringcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3151")
+  (:iri-base "https://itonami.cloud/ns/marine-engineering-coordination#")
+
+  (class :marine-engineering-coordination/Vessel
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/imoNumber :marine-engineering-coordination/vesselName :marine-engineering-coordination/grossTonnage :marine-engineering-coordination/flagState :marine-engineering-coordination/commissionDate])
+    (:invariant "Every engineering action must pass through the governor gate before commit; no action may bypass the :govern stage.")
+    (:meaning "Primary actor orchestrating the intake-advise-govern-decide-commit pipeline for vessel engineering operations."))
+
+  (class :marine-engineering-coordination/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/scheduleType :marine-engineering-coordination/plannedStart :marine-engineering-coordination/plannedEnd :marine-engineering-coordination/isCompleted :marine-engineering-coordination/estimatedHours])
+    (:invariant "Advisor output must be structured and reference specific engine parameter logs or fault records.")
+    (:meaning "Advisory component that evaluates engineering parameters and proposes maintenance or escalation actions."))
+
+  (class :marine-engineering-coordination/EngineParameterLog
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/rpm :marine-engineering-coordination/exhaustTemperature :marine-engineering-coordination/fuelConsumptionRate :marine-engineering-coordination/lubricatingOilPressure :marine-engineering-coordination/loggedAt])
+    (:invariant "Any action flagged as :hard by the governor must be held indefinitely until explicit human approval is recorded.")
+    (:meaning "Governor that enforces safety and operational rules, gating actions with approve, hold, or escalate outcomes."))
+
+  (class :marine-engineering-coordination/MechanicalFault
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/faultCode :marine-engineering-coordination/severity :marine-engineering-coordination/detectedAt :marine-engineering-coordination/isResolved :marine-engineering-coordination/affectedSystem])
+    (:invariant "Telemetry entries must carry a valid timestamp and cannot be retroactively modified once logged.")
+    (:meaning "Conceptual boundary for engine parameter data flowing from sensors into the actor pipeline."))
+
+  (class :marine-engineering-coordination/FuelLogisticsOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/fuelType :marine-engineering-coordination/quantityLitres :marine-engineering-coordination/portOfDelivery :marine-engineering-coordination/orderedAt :marine-engineering-coordination/isDelivered])
+    (:invariant "No fuel order may be placed for a vessel with an unresolved critical mechanical fault.")
+    (:meaning "Coordination concept for bunkering orders, ensuring fuel supply aligns with voyage and maintenance plans."))
+
+  (class :marine-engineering-coordination/EngineeringGovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-engineering-coordination/DomainGovernedArtifact])
+    (:primary-key :marine-engineering-coordination/entityId)
+    (:required [:marine-engineering-coordination/entityId :marine-engineering-coordination/decisionOutcome :marine-engineering-coordination/governorRuleId :marine-engineering-coordination/decidedAt :marine-engineering-coordination/requiresHumanApproval :marine-engineering-coordination/auditTrailRef])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governor-gated decision record for engineering actions requiring approval or hold."))
+
+  (relation :marine-engineering-coordination/vesselMaintenanceSchedules
+    (:from :marine-engineering-coordination/Vessel)
+    (:to :marine-engineering-coordination/MaintenanceSchedule)
+    (:foreign-key :marine-engineering-coordination/entityId))
+
+  (relation :marine-engineering-coordination/vesselEngineParameterLogs
+    (:from :marine-engineering-coordination/Vessel)
+    (:to :marine-engineering-coordination/EngineParameterLog)
+    (:foreign-key :marine-engineering-coordination/entityId))
+
+  (relation :marine-engineering-coordination/vesselMechanicalFaults
+    (:from :marine-engineering-coordination/Vessel)
+    (:to :marine-engineering-coordination/MechanicalFault)
+    (:foreign-key :marine-engineering-coordination/entityId))
+
+  (relation :marine-engineering-coordination/vesselFuelLogisticsOrders
+    (:from :marine-engineering-coordination/Vessel)
+    (:to :marine-engineering-coordination/FuelLogisticsOrder)
+    (:foreign-key :marine-engineering-coordination/entityId))
+
+  (relation :marine-engineering-coordination/mechanicalFaultGovernorDecisions
+    (:from :marine-engineering-coordination/MechanicalFault)
+    (:to :marine-engineering-coordination/EngineeringGovernorDecision)
+    (:foreign-key :marine-engineering-coordination/entityId))
+
+  (action :marine-engineering-coordination/log-engine-parameter
+    (:target :marine-engineering-coordination/EngineParameterLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new engine parameter telemetry entry for a vessel's engineering room."))
+
+  (action :marine-engineering-coordination/escalate-mechanical-fault
+    (:target :marine-engineering-coordination/MechanicalFault)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a detected mechanical fault to the governor for approval or hold."))
+
+  (action :marine-engineering-coordination/schedule-vessel-maintenance
+    (:target :marine-engineering-coordination/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a maintenance schedule entry for a vessel's engineering systems."))
+
+  (action :marine-engineering-coordination/place-fuel-logistics-order
+    (:target :marine-engineering-coordination/FuelLogisticsOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new bunkering or fuel supply order for a vessel."))
+
+  (action :marine-engineering-coordination/record-governor-decision
+    (:target :marine-engineering-coordination/EngineeringGovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor-gated decision outcome for an engineering action."))
+
+)
