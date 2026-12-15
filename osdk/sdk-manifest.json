@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3151",
+  "ontologySha256": "a3c0b6205593667b9dec164fad2410ef74310ce196efb1344c8ab65c1863e656",
+  "ontologyMetadataSha256": "e392ac20d83c6dc523e8acad51630e9592c8e27d99159f331d78249077690823",
+  "sdkTreeSha256": "80ee8e321ddc9faee20db6f54bc8616c129b94a57f8cc94e3f3ea264ce6ae05c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6b5ebea30aff4e163695400b8e868f3bda99bb250d4bed9c642ffeff04d75db7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0a3c18ad1b3cf9c8d71f1b5f3e74c1648f2dc69cf0238320068d23e722b098ca"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "21e857d77f4e6d0a98c8406424f7e7b8fdff6fb76d5fdff73f6ee3af906ecb51"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateMechanicalFault.ts",
+      "sha256": "c1948dda89425f380f9e20129121ada1b6807a9418900fde864a75f37671b753"
+    },
+    {
+      "path": "sdk/ontology/actions/logEngineParameter.ts",
+      "sha256": "99fefa4981b1f54139bee3e02e81d0de6cf6edf6cd5de8778767e74777b51ffb"
+    },
+    {
+      "path": "sdk/ontology/actions/placeFuelLogisticsOrder.ts",
+      "sha256": "df023d998af0135f41eaadb6562349162ea0866f15d14a01e9e3fdc970480727"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "46dd9310f86e366f1d8d42e0815016a5cbd6c47d72b8309874cb26c343a47aa7"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleVesselMaintenance.ts",
+      "sha256": "05381e9b6b9696b6227571f956ab57f69b469501d1befe5749116736ab91bd9f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bab5e8a5eb7d64f0ea3a09bc09fabba49567dac794b0c5564438ad2574bee518"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "eecf048647644c8aeb1ffd8f1c88290eddf8149b6a6149c74e926bc682ebd981"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineParameterLog.ts",
+      "sha256": "5199e9ea988295cf367cc75f1a0d6dce7f165b77d92345b873cc4fec7bce25da"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineeringGovernorDecision.ts",
+      "sha256": "4c65aad3a4c6f14cc82900886bb4f18e147e6634a8feda711e52e89c1ae69b88"
+    },
+    {
+      "path": "sdk/ontology/objects/FuelLogisticsOrder.ts",
+      "sha256": "ff16d2d8184b98a69a356b883fc0fd867019d26385ebdca83482921ca0687186"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceSchedule.ts",
+      "sha256": "427eda1b8b4a275827aa3a215990c15af1f042bd6ea1b011a0729a9ace6d864c"
+    },
+    {
+      "path": "sdk/ontology/objects/MechanicalFault.ts",
+      "sha256": "356417c193e13bfb3ad95335b825717507464fe0ba98ea0aa0ac2d6e86510074"
+    },
+    {
+      "path": "sdk/ontology/objects/Vessel.ts",
+      "sha256": "15ad266efa409fe27a6fadd3012e3a4bf9e218c700b94e0e2e75442e5bfc44e6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
