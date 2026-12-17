@@ -1,5 +1,3 @@
-export { escalateMechanicalFault } from './actions/escalateMechanicalFault.js';
-export { logEngineParameter } from './actions/logEngineParameter.js';
-export { placeFuelLogisticsOrder } from './actions/placeFuelLogisticsOrder.js';
-export { recordGovernorDecision } from './actions/recordGovernorDecision.js';
-export { scheduleVesselMaintenance } from './actions/scheduleVesselMaintenance.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
